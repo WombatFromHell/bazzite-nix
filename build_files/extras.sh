@@ -66,6 +66,12 @@ dnf5_retry() {
   done
 }
 
+# enable LionHeartP COPR (for Noctalia)
+dnf5 -y copr enable lionheartp/Hyprland
+dnf5 -y copr disable lionheartp/Hyprland
+dnf5_retry -y install --refresh --enable-repo="*lionheartp*" \
+  noctalia-git
+
 # bring in some useful tools from Terra
 # shellcheck disable=SC2140
 dnf5 config-manager setopt "*terra*".exclude=""
@@ -78,7 +84,7 @@ dnf5 config-manager setopt terra.baseurl="https://repos.fyralabs.com/terra\$rele
 dnf5_retry -y install --refresh --enable-repo=terra \
   rocm-smi uwsm qt5-qttools qt6-qttools \
   tmux gvfs-smb gvfs-fuse openrgb openrgb-udev-rules \
-  gamescope-session-steam
+  gamescope-session-steam luciole-nightly umbriel-nightly
 # shellcheck disable=SC2140
 dnf5 config-manager setopt "*terra*".exclude="nerd-fonts scx-tools scx-scheds python3-protobuf zlib-devel uupd"
 
@@ -144,6 +150,9 @@ systemctl --global enable \
   dms-uwsm.service \
   kwallet-pam-init-uwsm.service \
   polkit-kde-agent-uwsm.service
+# noctalia-uwsm.service is only WantedBy the umbriel session target, so this
+# enables it by default under Umbriel and leaves it disabled under Niri.
+systemctl --global enable noctalia-uwsm.service
 systemctl --global disable dms.service fumon.service
 # use our niri config override as well
 install_tag session 0644 \
@@ -153,6 +162,11 @@ install_tag session 0644 \
 install_tag session 0644 \
   /usr/share/factory/etc/xdg/qt6ct/qt6ct.conf \
   "$OVERRIDES_ROOT"/usr/share/factory/etc/xdg/qt6ct/qt6ct.conf
+
+# ensure we install a uwsm session variant for umbriel
+install_tag session 0644 \
+  /usr/share/wayland-sessions/umbriel-uwsm.desktop \
+  "$OVERRIDES_ROOT"/usr/share/wayland-sessions/umbriel-uwsm.desktop
 
 # use a workaround to avoid the "white dialog" problem in xwaylandvideobridge
 XWVB_GLOBAL_TGT="/usr/share/applications/org.kde.xwaylandvideobridge.desktop"

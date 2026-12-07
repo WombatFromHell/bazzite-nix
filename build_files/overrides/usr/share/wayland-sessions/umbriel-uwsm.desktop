@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Umbriel (UWSM)
+Comment=Umbriel Wayland Compositor, session-managed by UWSM
+Exec=uwsm start -- umbriel.desktop
+Type=Application

@@ -1,0 +1,16 @@
+[Unit]
+Description=Noctalia Wayland shell
+Documentation=https://github.com/noctalia-dev/noctalia
+PartOf=wayland-session@niri.desktop.target wayland-session@umbriel.desktop.target
+After=wayland-session@niri.desktop.target wayland-session@umbriel.desktop.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/noctalia
+Restart=on-failure
+
+[Install]
+# Wanted by umbriel only: enabled by default under Umbriel (UWSM); installed
+# but not started under Niri, where DMS is still the shell. Enable manually
+# there with `systemctl --user enable noctalia-uwsm.service` if wanted.
+WantedBy=wayland-session@umbriel.desktop.target
