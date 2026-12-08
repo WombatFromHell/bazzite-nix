@@ -82,9 +82,11 @@ dnf5 config-manager setopt "*terra*".exclude=""
 dnf5 config-manager setopt terra.metalink=
 dnf5 config-manager setopt terra.baseurl="https://repos.fyralabs.com/terra\$releasever"
 dnf5_retry -y install --refresh --enable-repo=terra \
-  rocm-smi uwsm qt5-qttools qt6-qttools \
-  tmux gvfs-smb gvfs-fuse openrgb openrgb-udev-rules \
-  gamescope-session-steam luciole-nightly umbriel-nightly
+  rocm-smi qt5-qttools qt6-qttools \
+  tmux gvfs-smb gvfs-fuse openrgb-udev-rules openrgb \
+  uwsm kitty ghostty kanshi \
+  gamescope-session-steam \
+  luciole-nightly umbriel-nightly
 # shellcheck disable=SC2140
 dnf5 config-manager setopt "*terra*".exclude="nerd-fonts scx-tools scx-scheds python3-protobuf zlib-devel uupd"
 
@@ -125,7 +127,7 @@ dnf5 -y copr enable duxlabs/dms-git &&
   dnf5_retry -y install --refresh --enable-repo="*duxlabs*" \
     quickshell dms danksearch dankcalendar-git dgop fuzzel \
     cava matugen cups-pk-helper xdg-desktop-portal-kde \
-    xdg-desktop-portal-gnome qt6ct-kde ghostty swayidle
+    xdg-desktop-portal-gnome qt6ct-kde swayidle
 
 # use our niri-portals.conf override customized for KDE
 install_tag session 0644 \
@@ -148,12 +150,13 @@ install_tag session 0644 /usr/lib/systemd/user/ \
   "$OVERRIDES_ROOT"/usr/lib/systemd/user/*.service
 systemctl --global enable \
   dms-uwsm.service \
+  noctalia-uwsm.service \
+  kanshi-uwsm.service \
   kwallet-pam-init-uwsm.service \
   polkit-kde-agent-uwsm.service
 # noctalia-uwsm.service is only WantedBy the umbriel session target, so this
 # enables it by default under Umbriel and leaves it disabled under Niri.
-systemctl --global enable noctalia-uwsm.service
-systemctl --global disable dms.service fumon.service
+systemctl --global disable dms.service fumon.service kanshi.service
 # use our niri config override as well
 install_tag session 0644 \
   /usr/share/factory/etc/niri/config.kdl \

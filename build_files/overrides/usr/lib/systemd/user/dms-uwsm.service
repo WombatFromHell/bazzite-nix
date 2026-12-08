@@ -1,7 +1,7 @@
 [Unit]
 Description=Dank Material Shell (DMS)
-PartOf=wayland-session@niri.desktop.target wayland-session@hyprland.desktop.target
-After=wayland-session@niri.desktop.target wayland-session@hyprland.desktop.target
+PartOf=wayland-session@niri.desktop.target
+After=wayland-session@niri.desktop.target
 
 [Service]
 Type=dbus
@@ -17,4 +17,4 @@ TimeoutStartSec=90s
 TimeoutStopSec=10
 
 [Install]
-WantedBy=wayland-session@niri.desktop.target wayland-session@hyprland.desktop.target
+WantedBy=wayland-session@niri.desktop.target

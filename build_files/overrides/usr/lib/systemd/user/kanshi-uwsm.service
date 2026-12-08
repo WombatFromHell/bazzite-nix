@@ -1,0 +1,15 @@
+[Unit]
+Description=Kanshi Wayland output manager
+Documentation=man:kanshi(1) man:kanshi(5)
+PartOf=wayland-session@niri.desktop.target wayland-session@umbriel.desktop.target
+After=wayland-session@niri.desktop.target wayland-session@umbriel.desktop.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/kanshi
+ExecReload=/bin/kill -SIGHUP $MAINPID
+Restart=on-failure
+Slice=background-graphical.slice
+
+[Install]
+WantedBy=wayland-session@umbriel.desktop.target
