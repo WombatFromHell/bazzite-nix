@@ -86,7 +86,7 @@ dnf5_retry -y install --refresh --enable-repo=terra \
   tmux gvfs-smb gvfs-fuse openrgb-udev-rules openrgb \
   uwsm kitty ghostty kanshi \
   gamescope-session-steam \
-  luciole-nightly umbriel-nightly
+  luciole-nightly umbriel-nightly xdg-desktop-portal-umbriel
 # shellcheck disable=SC2140
 dnf5 config-manager setopt "*terra*".exclude="nerd-fonts scx-tools scx-scheds python3-protobuf zlib-devel uupd"
 
