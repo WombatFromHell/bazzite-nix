@@ -11,4 +11,12 @@ set -euo pipefail
 _dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
 source "${_dir}/just-helpers.bash"
+# The GitHub API reads are plain curl and authenticate only via GH_TOKEN (check-variants-registry.bash,
+# changelog.py); a local run has no env token, so borrow the ambient gh session. Anonymous
+# requests share this machine's 60/hour limit and the upstream tag probe fails the whole check.
+if [[ -z "${GH_TOKEN:-}" ]]; then
+  GH_TOKEN="$(gh auth token 2>/dev/null || true)"
+  export GH_TOKEN
+  [[ -n "$GH_TOKEN" ]] || warn "no GitHub token: GH_TOKEN is unset and gh is not usable; upstream API probes stay anonymous (60/hour)"
+fi
 "$@"

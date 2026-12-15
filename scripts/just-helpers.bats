@@ -901,3 +901,36 @@ EOF
   [ "$status" -ne 0 ]
   [[ "$output" == *"VM type must be qcow2 or raw"* ]]
 }
+
+# ── GitHub API auth in the entrypoint ───────────────────────────────────────
+
+# The entrypoint is what local `just` recipes run; the API probes authenticate
+# only via GH_TOKEN, so the ambient gh session has to reach the child process.
+@test "entrypoint exports GH_TOKEN from the ambient gh session" {
+  local stub
+  stub="$(mktemp -d)"
+  cat >"$stub/gh" <<'EOF'
+#!/usr/bin/env bash
+[[ "${1:-} ${2:-}" == "auth token" ]] && printf 'gho_stub\n'
+EOF
+  chmod +x "$stub/gh"
+
+  run env -u GH_TOKEN PATH="$stub:$PATH" bash "${BATS_TEST_DIRNAME}/just-helpers.sh" bash -c 'printf "%s\n" "${GH_TOKEN:-}"'
+  [ "$status" -eq 0 ]
+  [ "$output" = "gho_stub" ]
+}
+
+@test "entrypoint warns, and stays anonymous, when gh has no token" {
+  local stub
+  stub="$(mktemp -d)"
+  cat >"$stub/gh" <<'EOF'
+#!/usr/bin/env bash
+exit 1
+EOF
+  chmod +x "$stub/gh"
+
+  run env -u GH_TOKEN PATH="$stub:$PATH" bash "${BATS_TEST_DIRNAME}/just-helpers.sh" bash -c 'printf "token=[%s]\n" "${GH_TOKEN:-}"'
+  # stdout carries the child's empty token, stderr carries the warning.
+  [[ "$output" == *"token=[]"* ]]
+  [[ "$output" == *"no GitHub token"* ]]
+}

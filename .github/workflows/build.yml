@@ -28,7 +28,9 @@ env:
   IMAGE_NAME: "${{ github.event.repository.name }}"
   IMAGE_DESC: "Customized Bazzite image with Nix mount support and other sugar"
   VARIANTS_CONFIG: ".github/variants.json"
-
+  # The upstream tag probes in check-variants-registry.bash hit api.github.com;
+  # unauthenticated they share the runner IP's 60/hour limit and fail the check.
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
