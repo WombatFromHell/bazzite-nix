@@ -66,7 +66,7 @@ format:
 # Run the bats test suite (all test files)
 [group('Utility')]
 test:
-    bats scripts/just-helpers.bats tests/build-helpers.bats tests/log-helpers.bats scripts/check-variants.bats scripts/release-preview.bats scripts/push-helpers.bats
+    bats scripts/just-helpers.bats tests/build-helpers.bats tests/log-helpers.bats tests/os-release.bats scripts/check-variants.bats scripts/release-preview.bats scripts/push-helpers.bats
     python3 -m pytest tests/test_changelog.py
 
 # ── Build commands (sources scripts/build-helpers.bash) ─────────────────────
